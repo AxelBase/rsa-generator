@@ -1,0 +1,119 @@
+/* src/app.css */
+
+/* --- Variables --- */
+:root {
+  --primary-bg: #f0f8ff;
+  --glass-bg: rgba(255, 255, 255, 0.75);
+  --glass-border: rgba(255, 255, 255, 0.4);
+  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+  --color-text-main: #1d334a;
+  --color-text-muted: #546e7a;
+  --color-accent: #03a9f4;
+  --color-accent-hover: #0288d1;
+  --blob-color-1: #d1e9ff;
+  --blob-color-2: #e3f2fd;
+  --radius-lg: 24px;
+}
+
+[data-bs-theme="dark"] {
+  --primary-bg: #0f172a;
+  --glass-bg: rgba(30, 41, 59, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+  --color-text-main: #f1f5f9;
+  --color-text-muted: #94a3b8;
+  --color-accent: #38bdf8;
+  --color-accent-hover: #0ea5e9;
+  --blob-color-1: #1e293b;
+  --blob-color-2: #1e3a8a;
+}
+
+/* --- Global Setup --- */
+html { scroll-behavior: smooth; }
+
+body {
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+  background: var(--primary-bg);
+  color: var(--color-text-main);
+  transition: background-color 0.5s ease, color 0.3s ease;
+  overflow-x: hidden;
+  padding-top: 100px;
+}
+
+/* --- Animated Background Blobs --- */
+body::before, body::after {
+  content: '';
+  position: fixed;
+  width: 70vw;
+  height: 70vw;
+  border-radius: 50%;
+  z-index: -1;
+  filter: blur(100px);
+  opacity: 0.5;
+  animation: floatBlob 25s infinite alternate ease-in-out;
+  transition: background-color 0.8s ease;
+}
+
+body::before { background: var(--blob-color-1); top: -25%; left: -20%; }
+body::after { background: var(--blob-color-2); bottom: -25%; right: -20%; animation-delay: -12s; }
+
+@keyframes floatBlob {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(60px, 40px) scale(1.15); }
+}
+
+/* --- Glassmorphism --- */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.glass-card {
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* --- Inputs --- */
+.key-textarea {
+  background: rgba(0, 0, 0, 0.05) !important;
+  color: var(--color-accent) !important;
+  font-family: 'SFMono-Regular', monospace !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 12px;
+}
+
+[data-bs-theme="dark"] .key-textarea {
+  background: rgba(0, 0, 0, 0.3) !important;
+}
+
+/* --- Buttons --- */
+.btn-premium {
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-hover));
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-premium:hover {
+  transform: scale(1.05) translateY(-2px);
+  box-shadow: 0 10px 20px rgba(3, 169, 244, 0.3);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-thumb { background: var(--color-accent); border-radius: 10px; }
